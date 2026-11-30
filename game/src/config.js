@@ -1,61 +1,98 @@
-// Every tuning number and colour in one place. The playfield is a fixed 1280x720 logical area;
-// the renderer scales it to the window, so no rule below depends on the screen size.
+// CINDER CLASH — tuning constants. Everything the fight reads lives here: the arena, the
+// two fighters' bodies and colours, and the round rules. Numbers are logical pixels and
+// frames at 60 Hz; the canvas is scaled to the window, never the other way round.
 
-export const FIELD = { width: 1280, height: 720, groundY: 664 };
-
-/** The simulation's fixed step, in seconds: 60 updates a second whatever the display's rate. */
+export const WIDTH = 1280;
+export const HEIGHT = 720;
 export const STEP = 1 / 60;
 
-export const PLAYER = {
-  width: 72,
-  height: 24,
-  speed: 560,
-  invulnerable: 1.5,
+/** The stone floor line both fighters stand on, and the ring they are kept inside. */
+export const GROUND = 596;
+export const RING_LEFT = 214;
+export const RING_RIGHT = 1066;
+
+export const ROUND_FRAMES = 60 * 60; // a 60-second round
+export const ROUNDS_TO_WIN = 2;
+export const METER_COST = 50;
+export const MAX_METER = 100;
+
+/** Simple gravity for jumps, knock-ups and knockdowns. */
+export const GRAVITY = 0.64;
+
+/**
+ * The two fighters. `power` scales damage, `reach` scales every attack's horizontal
+ * distance, `speed` is the walk step per frame and `dash` the dash speed per frame.
+ * Cinder is broad, slow, long and heavy; Rime is lean, fast, short and light.
+ */
+export const FIGHTERS = {
+  cinder: {
+    key: 'cinder',
+    name: 'CINDER',
+    epithet: 'EMBER KNIGHT',
+    hp: 112,
+    speed: 3.1,
+    jump: 13.4,
+    dash: 11.6,
+    dashFrames: 12,
+    power: 1.16,
+    reach: 1.0,
+    bodyW: 60,
+    bodyH: 116,
+    art: 1.38,
+    weight: 1,
+    colors: {
+      plate: '#7c2a19',
+      plateDark: '#4a1a14',
+      steel: '#3b3138',
+      steelLight: '#6b5a63',
+      trim: '#ff8a3d',
+      trimHot: '#ffd08a',
+      cloth: '#241a22',
+      eye: '#ffd479',
+      blade: '#c6ced9',
+      bladeEdge: '#ff9a4a',
+      spark: '#ffb04a',
+      bar: '#ff7a2f',
+      gauge: '#ffb347',
+    },
+  },
+  rime: {
+    key: 'rime',
+    name: 'RIME',
+    epithet: 'FROST DUELIST',
+    hp: 100,
+    speed: 4.5,
+    jump: 14.6,
+    dash: 17.2,
+    dashFrames: 9,
+    power: 0.96,
+    reach: 0.86,
+    bodyW: 46,
+    bodyH: 110,
+    art: 1.42,
+    weight: 1.35,
+    colors: {
+      plate: '#2b6d8c',
+      plateDark: '#173a56',
+      steel: '#22304a',
+      steelLight: '#4c6f8f',
+      trim: '#8fe8ff',
+      trimHot: '#e6ffff',
+      cloth: '#101d30',
+      eye: '#bfffff',
+      blade: '#dff8ff',
+      bladeEdge: '#7fe3ff',
+      spark: '#9be9ff',
+      bar: '#3fc6e8',
+      gauge: '#8fe8ff',
+    },
+  },
 };
 
-export const LIVES = 3;
+export const FIGHTER_ORDER = ['cinder', 'rime'];
 
-export const BLOCK = {
-  minWidth: 40,
-  maxWidth: 110,
-  height: 36,
-  speed: 240,
-  speedPerLevel: 30,
-  speedJitter: 90,
-  interval: 0.55,
-  intervalScale: 0.88,
-  minInterval: 0.14,
-  dodgePoints: 1,
+/** Control scheme shown on the title screen and used by the input layer. */
+export const CONTROLS = {
+  p1: { move: 'A / D', jump: 'W', block: 'S', jab: 'F', heavy: 'G', sweep: 'H', special: 'T' },
+  p2: { move: '\u2190 / \u2192', jump: '\u2191', block: '\u2193', jab: ',', heavy: '.', sweep: '/', special: 'M' },
 };
-
-export const COIN = {
-  size: 24,
-  speed: 190,
-  speedPerLevel: 14,
-  interval: 1.4,
-  intervalJitter: 0.8,
-  points: 10,
-};
-
-/** Seconds of play per level, and the last level: speeds and spawn rates stop growing there. */
-export const LEVEL = { seconds: 12, max: 12 };
-
-/** How many falling things can exist at once; the pool is allocated once, at boot. */
-export const POOL_SIZE = 64;
-
-export const PALETTE = {
-  backdrop: '#11141b',
-  sky: '#1b1f2a',
-  ground: '#2a3040',
-  player: '#4fc3f7',
-  block: '#e5534b',
-  coin: '#f2c94c',
-  panel: '#252b38',
-  text: '#eef1f5',
-  muted: '#8b93a3',
-};
-
-export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
-
-/** Where the best score is kept between visits (this browser only). */
-export const BEST_KEY = 'block-dodger.best';
